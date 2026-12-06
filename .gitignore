@@ -1,0 +1,50 @@
+# ---- Secrets (NEVER commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Uploaded private documents ----
+storage/
+uploads/
+backend/storage/
+backend/uploads/
+
+# ---- Database dumps ----
+*.sql.gz
+*.dump
+database/dumps/
+
+# ---- Backend (Java / Maven) ----
+backend/target/
+*.class
+*.log
+*.jar
+!.mvn/wrapper/*.jar
+
+# ---- STS / Eclipse ----
+.classpath
+.project
+.settings/
+.sts4-cache/
+bin/
+
+# ---- IntelliJ ----
+.idea/
+*.iml
+
+# ---- Frontend (Node / Vite) ----
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+npm-debug.log*
+
+# ---- VS Code (keep shared settings only) ----
+.vscode/*
+!.vscode/extensions.json
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
