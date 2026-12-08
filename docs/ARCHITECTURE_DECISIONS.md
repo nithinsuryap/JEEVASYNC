@@ -10,7 +10,7 @@ Required by project rules. Schema changes only via versioned migrations; JPA `dd
 
 ## ADR-003 Stateless JWT auth — ACCEPTED
 Short-lived access token (default 60 min). Logout is client-side token removal in the MVP. A refresh-token / revocation design is a later hardening item (see KNOWN_ISSUES).
-Token storage in the browser: decided in Phase 2 (trade-off: `localStorage` is simple but exposed to XSS; httpOnly cookie is safer but needs CSRF handling). To be explained and chosen then.
+**Decided in Phase 2:** tokens are HS256 JWTs created and verified with Spring Security's built-in Nimbus support (no extra JWT library); the token contains only the user id (subject) and expiry. The browser keeps the token in `localStorage` when "Remember me" is ticked, otherwise `sessionStorage`. Trade-off: browser storage can be read by injected scripts (XSS), so we keep tokens short-lived (60 min), avoid rendering untrusted HTML, and add a strict Content-Security-Policy in the security phase. An httpOnly cookie would resist XSS but needs CSRF protection; revisit if the threat model changes.
 
 ## ADR-004 Reminders as rule + occurrence — ACCEPTED
 See ARCHITECTURE.md section 6. Gives de-duplication, snooze and history.

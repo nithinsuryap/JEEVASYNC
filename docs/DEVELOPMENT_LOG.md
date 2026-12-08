@@ -2,6 +2,23 @@
 
 Newest entries at the top.
 
+## 2026-12-07 — Phase 2 (written, unverified): authentication
+- Pushed Phase 0-1 to GitHub (account nithinsuryap).
+- Chose Spring Security's Nimbus JWT support over a separate JWT library (avoids Jackson 2/3 mix in Boot 4).
+- Backend: V1 migration, entities, AuthService/UserService, JwtService, LoginAttemptService, global error handler, tests (Mockito, no DB).
+- Frontend: Tailwind design tokens, UI components, Login/Register pages, AuthProvider, route guards, Axios interceptors, Vitest tests.
+- Needs: user to run `mvn test`, start app, test flows (see NEXT_STEPS.md).
+
+## 2026-12-06 — Phase 1 COMPLETE
+- Verified on developer machine: `mvn test` (2 tests) passes; backend starts, connects to MySQL 8.0.44, Flyway creates history table; health endpoint reports UP; React page shows Backend UP and MySQL UP.
+- Frontend: Vite + React (JavaScript), Tailwind via `@tailwindcss/vite`, `envDir: '..'` so the single root `.env` is shared, central Axios client in `src/api/client.js`.
+- Issues met and fixed: zip extracted to wrong folder; `.env` missing placeholders unresolved; app-user password mismatch; extra npm packages not installed.
+
+## 2026-12-06 — Phase 1 (earlier): backend scaffold
+- Chose Spring Boot 4.1.2 (confirmed release) with Java 24, Maven. Boot 4 starter names used (spring-boot-starter-webmvc, spring-boot-starter-flyway).
+- Added pom.xml, application.yml (reads .env, ddl-auto=validate), HealthController/HealthService (`GET /api/v1/health`), SecurityConfig (stateless, CORS allow-list, only health public), HealthServiceTest (JUnit5 + Mockito).
+- NOT yet built or run: the authoring workspace has no Maven repository access, so `mvn test` must be run on the user's machine. Status: UNVERIFIED.
+
 ## 2026-12-06 — Phase 0
 - Read master project instruction and premium UI/UX prompt.
 - Created repository skeleton: frontend, backend, database, docs, deployment, scripts, .github/workflows.
