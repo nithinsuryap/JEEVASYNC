@@ -40,3 +40,28 @@ export function passwordStrength(value) {
   if (/[^A-Za-z0-9]/.test(value) || value.length >= 12) score += 1;
   return score;
 }
+
+export const profileSchema = z.object({
+  fullName: z
+    .string()
+    .trim()
+    .min(2, "Full name must be at least 2 characters")
+    .max(100, "Full name must be 100 characters or fewer"),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[+0-9 ()-]{0,20}$/, "Use digits, spaces, + ( ) - only (max 20)"),
+  timezone: z.string().min(1, "Choose a timezone"),
+  currency: z.string().regex(/^[A-Z]{3}$/, "Choose a currency"),
+});
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Enter your current password"),
+    newPassword: password,
+    confirmPassword: z.string().min(1, "Please confirm your new password"),
+  })
+  .refine((d) => d.newPassword === d.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });

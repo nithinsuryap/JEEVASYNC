@@ -8,7 +8,7 @@ data (due dates, expiry dates, amounts), and turns it into tasks, reminders, and
 
 `UPLOAD -> EXTRACT -> ORGANIZE -> CREATE ACTIONS -> REMIND -> TRACK`
 
-> **Status:** Phase 0 (planning) complete. No application code yet. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+> **Status:** Phases 0-2 complete (planning, environment, JWT authentication). Phase 3 (app shell, dashboard, profile, settings) written, awaiting verification. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## Tech stack (all free / open source)
 

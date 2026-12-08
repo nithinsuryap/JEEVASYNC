@@ -2,6 +2,13 @@
 
 Newest entries at the top.
 
+## 2026-12-08 — Phase 3 (written, unverified): app shell, dashboard, profile, settings
+- Phase 2 confirmed verified and pushed (`c19327e`).
+- Backend: dashboard summary endpoint; unbuilt-module counts are `null` (no fake data).
+- Frontend: ThemeProvider (+ pre-paint script), ToastProvider, UI kit additions, AppLayout/Sidebar/Topbar, Dashboard, Profile, Settings, ComingSoon pages; `updateUser` added to AuthProvider; removed unused `App.css`.
+- Theme is stored locally and saved to the profile via `PUT /users/me`.
+- Needs: user to run tests and manual checks (NEXT_STEPS.md).
+
 ## 2026-12-07 — Phase 2 (written, unverified): authentication
 - Pushed Phase 0-1 to GitHub (account nithinsuryap).
 - Chose Spring Security's Nimbus JWT support over a separate JWT library (avoids Jackson 2/3 mix in Boot 4).

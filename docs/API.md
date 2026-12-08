@@ -34,4 +34,9 @@ User object: `{ id, email, fullName, phone, timezone, currency, theme, createdAt
 | `PUT /users/me/password` | `{ currentPassword, newPassword (same rules as register) }` | 204 | 400 `CURRENT_PASSWORD_INCORRECT`, `PASSWORD_UNCHANGED` |
 | `DELETE /users/me` | `{ password }` | 204, account and profile removed | 400 `PASSWORD_INCORRECT` |
 
+## Dashboard (token required)
+### `GET /dashboard/summary` -> 200
+Response: `{ fullName, currency, generatedAt, totalDocuments, pendingTasks, upcomingReminders, monthlyExpenses }`
+Counts are `null` until the module that owns them is built (documents Phase 4, tasks/reminders Phase 6, expenses Phase 7). `null` means "not available yet", never zero.
+
 Not yet implemented: forgot/reset password (later phase).

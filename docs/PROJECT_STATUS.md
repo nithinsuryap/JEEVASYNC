@@ -1,39 +1,39 @@
 # Project Status
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-08
 
 ## Current phase
-**PHASE 2 — Authentication: CODE WRITTEN, NOT YET VERIFIED on the developer's machine.**
+**PHASE 3 — App layout, dashboard, profile, settings: CODE WRITTEN, NOT YET VERIFIED on the developer's machine.**
 Do not mark complete until the checks in NEXT_STEPS.md pass.
 
 ## Completed phases
 - Phase 0: planning and docs
 - Phase 1: environment, health check (verified)
+- Phase 2: JWT authentication (verified: 19 backend + 12 frontend tests, register/login worked, pushed to GitHub as `c19327e`)
 
 ## Pending phases
-3 Dashboard · 4 Document Vault · 5 Document Intelligence · 6 Tasks & Reminders · 7 Subscriptions & Expenses · 8 Timeline & Intelligence · 9 Security & Quality · 10 DevOps · 11 Final presentation
+4 Document Vault · 5 Document Intelligence · 6 Tasks & Reminders · 7 Subscriptions & Expenses · 8 Timeline & Intelligence · 9 Security & Quality · 10 DevOps · 11 Final presentation
 
-## Implemented (written, awaiting verification)
-- Flyway V1: `users`, `user_profiles` (FK cascade delete)
-- Register, login (BCrypt, JWT HS256 via Nimbus, generic credential error, per-email rate limit)
-- `GET/PUT /users/me`, change password, delete account (password confirmed)
-- Global JSON error handler; stateless security; CORS allow-list
-- Frontend: design tokens (light/dark), Button/Input/PasswordInput/PasswordStrength/Alert/Logo, split-screen Login + Register, AuthContext, protected/public routes, Axios JWT + 401 handling, temporary signed-in page
-- Tests written: backend (JwtService 3, AuthService 6, UserService 8 + Health 2); frontend (validation, LoginPage)
+## Implemented in Phase 3 (written, awaiting verification)
+- Backend: `GET /api/v1/dashboard/summary` (user from JWT; module counts are `null` until those modules exist) + `DashboardServiceTest`
+- Theme: light/dark with persistence (localStorage + saved to profile), no flash on load
+- Toasts, UI kit (Card, Skeleton, Badge, StatCard, PageHeader, EmptyState, Select, Dropdown, ConfirmDialog)
+- App shell: collapsible sidebar, mobile drawer, top bar (theme toggle, notifications link, account menu), skip link
+- Dashboard: greeting, 4 stat cards with loading/error/not-available states, disabled quick actions, build progress
+- Profile page (edit name, phone, timezone, currency); Settings page (theme, change password, delete account)
+- "Not built yet" pages for Documents, Tasks, Reminders, Subscriptions, Expenses, Timeline, Assistant, Notifications
+- Tests written: `DashboardServiceTest` (1); frontend `format.test.js`, `DashboardPage.test.jsx`
 
 ## Not implemented yet
-Forgot/reset password · profile/settings/change-password UI · landing page · app shell (sidebar/topbar) · dark-mode toggle
+Forgot/reset password · landing page · global search (input shown disabled) · charts/attention score/deadlines (need module data)
 
 ## Build / test status
-Phase 1 verified. Phase 2: UNVERIFIED (authoring environment cannot run Maven/npm).
-
-## Database migration status
-V1 pending first run on developer's machine.
+Phase 3: UNVERIFIED (authoring environment cannot run Maven/npm). Expected: backend 20 tests, frontend 18+ tests.
 
 ## Run commands (PowerShell, from project root)
 ```
 cd backend ; mvn test ; mvn spring-boot:run     # terminal 1
-cd frontend ; npm run dev                       # terminal 2
+cd frontend ; npm test ; npm run dev            # terminal 2
 ```
 App http://localhost:5173 · Health http://localhost:8080/api/v1/health
 
