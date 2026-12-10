@@ -1,41 +1,76 @@
+
 # Project Status
 
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-10
 
 ## Current phase
-**PHASE 3 — App layout, dashboard, profile, settings: CODE WRITTEN, NOT YET VERIFIED on the developer's machine.**
-Do not mark complete until the checks in NEXT_STEPS.md pass.
+**PHASE 4 — Document Vault: IMPLEMENTED AND MANUALLY VERIFIED.**
+Final documentation and Git commit are pending.
 
 ## Completed phases
-- Phase 0: planning and docs
-- Phase 1: environment, health check (verified)
-- Phase 2: JWT authentication (verified: 19 backend + 12 frontend tests, register/login worked, pushed to GitHub as `c19327e`)
+- Phase 0: Planning and repository structure.
+- Phase 1: Backend foundation and health check.
+- Phase 2: JWT authentication, registration, login, profile and account security.
+- Phase 3: Dashboard, application layout, profile, settings and theme.
+- Phase 4: Private Document Vault — upload, list, download and delete.
+
+## Phase 4 implementation
+- Backend document module with entity, repository, service and controller.
+- Flyway migration: `V2__documents.sql`.
+- Local private file storage using configurable storage location.
+- File validation: PDF, JPEG and PNG.
+- Maximum upload size: 10 MB.
+- UUID-based storage keys.
+- User-specific document access using authenticated JWT identity.
+- REST endpoints:
+  - `POST /api/v1/documents`
+  - `GET /api/v1/documents`
+  - `GET /api/v1/documents/{id}/download`
+  - `DELETE /api/v1/documents/{id}`
+- Frontend Document Vault page with upload, search, refresh, list, download and delete.
+- Documents are not served from a public static directory.
+
+## Verification status
+- Backend: `mvn clean test` — 20 tests passed.
+- Frontend: `npm run build` — successful.
+- Frontend lint: reported completed by developer.
+- Manual Document Vault upload, listing, download, refresh and delete flows: confirmed working.
+- `git diff --check`: no whitespace errors. LF/CRLF warnings are harmless.
 
 ## Pending phases
-4 Document Vault · 5 Document Intelligence · 6 Tasks & Reminders · 7 Subscriptions & Expenses · 8 Timeline & Intelligence · 9 Security & Quality · 10 DevOps · 11 Final presentation
+- Phase 5: Document Intelligence and extraction.
+- Phase 6: Tasks.
+- Phase 7: Reminders and Calendar.
+- Phase 8: Expenses and Subscriptions.
+- Phase 9: Assistant and Timeline.
+- Phase 10: Security, quality and performance.
+- Phase 11: Deployment.
+- Phase 12: End-to-end testing, documentation and demo.
 
-## Implemented in Phase 3 (written, awaiting verification)
-- Backend: `GET /api/v1/dashboard/summary` (user from JWT; module counts are `null` until those modules exist) + `DashboardServiceTest`
-- Theme: light/dark with persistence (localStorage + saved to profile), no flash on load
-- Toasts, UI kit (Card, Skeleton, Badge, StatCard, PageHeader, EmptyState, Select, Dropdown, ConfirmDialog)
-- App shell: collapsible sidebar, mobile drawer, top bar (theme toggle, notifications link, account menu), skip link
-- Dashboard: greeting, 4 stat cards with loading/error/not-available states, disabled quick actions, build progress
-- Profile page (edit name, phone, timezone, currency); Settings page (theme, change password, delete account)
-- "Not built yet" pages for Documents, Tasks, Reminders, Subscriptions, Expenses, Timeline, Assistant, Notifications
-- Tests written: `DashboardServiceTest` (1); frontend `format.test.js`, `DashboardPage.test.jsx`
+## Known limitations
+- Local storage is intended for development. Persistent cloud storage is required for suitable production deployment.
+- OCR and automatic document extraction are not implemented.
+- Malware scanning is not implemented.
+- Document categories and advanced metadata are future enhancements.
 
-## Not implemented yet
-Forgot/reset password · landing page · global search (input shown disabled) · charts/attention score/deadlines (need module data)
+## Run commands (PowerShell)
 
-## Build / test status
-Phase 3: UNVERIFIED (authoring environment cannot run Maven/npm). Expected: backend 20 tests, frontend 18+ tests.
-
-## Run commands (PowerShell, from project root)
+Backend:
+```powershell
+cd backend
+mvn clean test
+mvn spring-boot:run
 ```
-cd backend ; mvn test ; mvn spring-boot:run     # terminal 1
-cd frontend ; npm test ; npm run dev            # terminal 2
-```
-App http://localhost:5173 · Health http://localhost:8080/api/v1/health
 
-## Required environment variables (names only)
-DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, DB_PASSWORD, JWT_SECRET (>=32 chars, not CHANGE_ME), JWT_EXPIRATION_MINUTES, CORS_ALLOWED_ORIGINS, VITE_API_BASE_URL
+Frontend (separate terminal):
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Application: http://localhost:5173
+Backend health: http://localhost:8080/api/v1/health
+
+## Environment variables
+DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, DB_PASSWORD, JWT_SECRET, JWT_EXPIRATION_MINUTES, CORS_ALLOWED_ORIGINS, VITE_API_BASE_URL, APP_STORAGE_LOCATION.

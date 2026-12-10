@@ -1,19 +1,63 @@
+
 # Next Steps
 
-## Exact next task
-**Verify Phase 3 on the developer's machine**, then commit `feat: add app layout, dashboard, profile and settings`.
+## Current status
+Phase 4 — Document Vault is implemented and manually verified.
 
-## Verification checklist
-1. `cd backend ; mvn test` -> expect 20 tests, BUILD SUCCESS
-2. `cd frontend ; npm test` -> all pass
-3. Start backend (`mvn spring-boot:run`) and frontend (`npm run dev`)
-4. Sign in -> dashboard shows sidebar, 4 cards reading "Not available yet" (honest: modules not built)
-5. Toggle dark mode (top bar) -> reload -> theme persists; Settings > Appearance matches
-6. Narrow the browser (<1024px) -> sidebar becomes a menu button + drawer
-7. Profile: change name -> Save -> toast; avatar/greeting update
-8. Settings: change password (wrong current password shows an error); sign out and sign in with new one
-9. Sidebar items for unbuilt modules show "not built yet" pages
-10. (Optional, last) Delete account with a throwaway user
+The remaining Phase 4 work is documentation review, final Git review and commit.
 
-## After verification: Phase 4 — Document Vault
-Upload (private storage, never public), list, download, delete, categories, metadata.
+## Phase 4 final checklist
+- [x] Private local storage implementation.
+- [x] Document database migration.
+- [x] Document entity and repository.
+- [x] Upload endpoint.
+- [x] List endpoint.
+- [x] Download endpoint.
+- [x] Delete endpoint.
+- [x] User ownership validation.
+- [x] PDF, JPEG and PNG validation.
+- [x] 10 MB upload limit.
+- [x] Frontend Document Vault page.
+- [x] Upload, list, download and delete manually tested.
+- [x] Backend tests passed (20 tests).
+- [x] Frontend production build passed.
+- [x] Frontend lint reported completed.
+- [x] Git whitespace check passed.
+- [ ] Update all six documentation files.
+- [ ] Review Git status and staged changes.
+- [ ] Commit Phase 4.
+- [ ] Push Phase 4 to GitHub.
+
+## Final Git commands
+
+Run from the repository root:
+
+```powershell
+git diff --check
+git status
+```
+
+After reviewing the changes and updating all six documentation files:
+
+```powershell
+git add backend frontend docs
+git status
+git commit -m "feat: implement private document vault"
+git push origin main
+```
+
+Do not commit `.env`, private documents or the local `storage/` directory.
+
+## Phase 5 — Document Intelligence
+
+After Phase 4 is committed, begin:
+
+1. PDF text extraction.
+2. Document metadata extraction.
+3. OCR integration for scanned documents.
+4. Rule-based keyword extraction.
+5. Extracted information preview.
+6. User confirmation before saving extracted information.
+7. Error handling for unsupported or unreadable documents.
+
+Do not begin Phase 5 until Phase 4 is committed and pushed.

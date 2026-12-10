@@ -1,4 +1,9 @@
+
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
   application:
     name: jeevasync
   config:
@@ -14,7 +19,7 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: validate   # schema is owned by Flyway, never by Hibernate
+      ddl-auto: validate
   flyway:
     enabled: true
     locations: classpath:db/migration
@@ -37,3 +42,5 @@ app:
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  storage:
+    location: ${APP_STORAGE_LOCATION:../storage/documents}

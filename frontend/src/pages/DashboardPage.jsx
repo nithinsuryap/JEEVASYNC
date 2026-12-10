@@ -47,7 +47,6 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
 
-  // Load dashboard data and reload when the user selects Retry.
   useEffect(() => {
     let active = true;
 
@@ -101,7 +100,6 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* Dashboard statistics */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Total documents"
@@ -139,7 +137,6 @@ export default function DashboardPage() {
         />
       </div>
 
-      {/* Quick actions and build progress */}
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <h2 className="text-base font-semibold text-ink">
