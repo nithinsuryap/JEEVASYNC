@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { Bell, LogOut, Menu, Moon, Search, Settings, Sun, User } from "lucide-react";
+import { Bell, LogOut, Menu, Moon, Settings, Sun, User } from "lucide-react";
 import Dropdown, { MenuItem } from "../ui/Dropdown";
+import GlobalSearch from "./GlobalSearch";
 import { initials } from "../../lib/format";
 import { useTheme } from "../../theme/useTheme";
 
@@ -16,13 +17,9 @@ export default function Topbar({ title, user, onOpenMenu, onLogout, onThemeChang
         <Menu className="h-5 w-5" />
       </button>
 
-      <h2 className="text-base font-semibold text-ink">{title}</h2>
+      <h2 className="truncate text-base font-semibold text-ink">{title}</h2>
 
-      <div className="relative ml-auto hidden max-w-sm flex-1 md:block">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-        <input type="search" disabled aria-label="Search (coming soon)" placeholder="Search — coming soon"
-          className="h-10 w-full cursor-not-allowed rounded-xl border border-line bg-bg pl-10 pr-3 text-sm placeholder:text-muted/70" />
-      </div>
+      <GlobalSearch />
 
       <div className="ml-auto flex items-center gap-1 md:ml-0">
         <button type="button" className={iconBtn} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}

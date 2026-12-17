@@ -30,6 +30,13 @@ export const documentsApi = {
     return response.data;
   },
 
+  async extract(id) {
+    const response = await api.get(`/documents/${id}/extract`, {
+      timeout: 60000,
+    });
+    return response.data;
+  },
+
   async delete(id) {
     const response = await api.delete(`/documents/${id}`);
     return response.data;

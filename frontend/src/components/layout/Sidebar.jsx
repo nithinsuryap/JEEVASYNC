@@ -13,7 +13,7 @@ export default function Sidebar({ user, collapsed, onToggleCollapse, onNavigate 
       </div>
 
       <nav aria-label="Main" className="flex-1 space-y-1 overflow-y-auto p-3">
-        {NAV_ITEMS.map(({ to, label, icon: Icon, phase }) => (
+        {NAV_ITEMS.map(({ to, label, icon: Icon, planned }) => (
           <NavLink key={to} to={to} onClick={onNavigate} title={collapsed ? label : undefined}
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors
@@ -24,7 +24,7 @@ export default function Sidebar({ user, collapsed, onToggleCollapse, onNavigate 
             {collapsed ? <span className="sr-only">{label}</span> : (
               <>
                 <span className="flex-1 truncate">{label}</span>
-                {phase && <Badge>Soon</Badge>}
+                {planned && <Badge>Soon</Badge>}
               </>
             )}
           </NavLink>

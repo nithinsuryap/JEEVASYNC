@@ -3,6 +3,7 @@ const tones = {
   brand: "bg-brand-soft text-brand",
   success: "bg-success-soft text-success",
   danger: "bg-danger-soft text-danger",
+  warning: "bg-amber-100 text-amber-800",
 };
 
 export default function Badge({ tone = "neutral", className = "", children }) {

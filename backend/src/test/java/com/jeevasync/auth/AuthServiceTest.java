@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -87,7 +88,7 @@ class AuthServiceTest {
         User user = storedUser("a@b.com", "Secret123");
         when(users.findByEmail("a@b.com")).thenReturn(Optional.of(user));
         when(profiles.findByUser_Id(any())).thenReturn(Optional.of(new UserProfile(user, "A B")));
-        when(jwtService.issue(any())).thenReturn(new JwtService.IssuedToken("token-value", 3600));
+        when(jwtService.issue(any(), anyLong())).thenReturn(new JwtService.IssuedToken("token-value", 3600));
 
         AuthResponse response = service.login(new LoginRequest("A@B.com", "Secret123"));
 
@@ -111,7 +112,7 @@ class AuthServiceTest {
         assertEquals(HttpStatus.UNAUTHORIZED, wrongPassword.getStatus());
         // Same message either way, so attackers cannot discover which emails are registered.
         assertEquals(wrongPassword.getMessage(), unknownEmail.getMessage());
-        verify(jwtService, never()).issue(any());
+        verify(jwtService, never()).issue(any(), anyLong());
     }
 
     @Test

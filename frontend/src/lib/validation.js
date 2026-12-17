@@ -14,6 +14,20 @@ export const loginSchema = z.object({
   remember: z.boolean().optional(),
 });
 
+export const forgotPasswordSchema = z.object({
+  email: z.string().min(1, "Email is required").email("Enter a valid email address"),
+});
+
+export const resetPasswordSchema = z
+  .object({
+    newPassword: password,
+    confirmPassword: z.string().min(1, "Please confirm your password"),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
 export const registerSchema = z
   .object({
     fullName: z

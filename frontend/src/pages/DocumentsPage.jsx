@@ -11,6 +11,7 @@ import {
   Search,
   FolderOpen,
   X,
+  Loader2,
 } from "lucide-react";
 import { documentsApi } from "../api/documents";
 
@@ -40,6 +41,10 @@ function getFileIcon(type = "") {
   return File;
 }
 
+function getDocumentFilename(document) {
+  return document.filename || document.originalFilename || "document";
+}
+
 function getErrorMessage(error) {
   const data = error.response?.data;
 
@@ -55,6 +60,24 @@ function getErrorMessage(error) {
   );
 }
 
+function getExtractionErrorMessage(error) {
+  const status = error.response?.status;
+
+  if (status === 415) {
+    return "Text extraction is available for PDF files only.";
+  }
+
+  if (status === 404) {
+    return "This document could not be found.";
+  }
+
+  if (status >= 500) {
+    return "The server could not extract text right now. Please try again.";
+  }
+
+  return getErrorMessage(error);
+}
+
 export default function DocumentsPage() {
   const inputRef = useRef(null);
 
@@ -65,6 +88,7 @@ export default function DocumentsPage() {
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [extraction, setExtraction] = useState(null);
 
   const loadDocuments = useCallback(async () => {
     try {
@@ -165,7 +189,7 @@ export default function DocumentsPage() {
       const link = window.document.createElement("a");
 
       link.href = url;
-      link.download = document.originalFilename || "document";
+      link.download = getDocumentFilename(document);
 
       window.document.body.appendChild(link);
       link.click();
@@ -179,9 +203,29 @@ export default function DocumentsPage() {
     }
   }
 
+  async function handleExtract(document) {
+    setExtraction({
+      documentId: document.id,
+      filename: getDocumentFilename(document),
+      loading: true,
+    });
+
+    try {
+      const data = await documentsApi.extract(document.id);
+      setExtraction({ documentId: document.id, data, loading: false });
+    } catch (err) {
+      setExtraction({
+        documentId: document.id,
+        filename: getDocumentFilename(document),
+        error: getExtractionErrorMessage(err),
+        loading: false,
+      });
+    }
+  }
+
   async function handleDelete(document) {
     const confirmed = window.confirm(
-      `Delete "${document.originalFilename}" permanently?`
+      `Delete "${getDocumentFilename(document)}" permanently?`
     );
 
     if (!confirmed) return;
@@ -206,7 +250,7 @@ export default function DocumentsPage() {
   }
 
   const filteredDocuments = documents.filter((document) =>
-    (document.originalFilename || "")
+    getDocumentFilename(document)
       .toLowerCase()
       .includes(search.toLowerCase())
   );
@@ -393,7 +437,7 @@ export default function DocumentsPage() {
 
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-ink">
-                        {document.originalFilename}
+                        {getDocumentFilename(document)}
                       </p>
 
                       <p className="mt-1 text-xs text-muted">
@@ -404,6 +448,28 @@ export default function DocumentsPage() {
                   </div>
 
                   <div className="flex items-center gap-2 self-end sm:self-auto">
+                    {(document.contentType?.toLowerCase() === "application/pdf" ||
+                      document.contentType?.toLowerCase().startsWith("image/")) && (
+                      <button
+                        type="button"
+                        onClick={() => handleExtract(document)}
+                        disabled={isBusy || extraction?.loading}
+                        title="Extract text"
+                        className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-medium text-muted hover:bg-brand-soft hover:text-brand disabled:opacity-50"
+                      >
+                        {extraction?.loading &&
+                        extraction.documentId === document.id ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <FileText className="h-4 w-4" />
+                        )}
+                        {extraction?.loading &&
+                        extraction.documentId === document.id
+                          ? "Extracting..."
+                          : "Extract Text"}
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => handleDownload(document)}
@@ -434,6 +500,104 @@ export default function DocumentsPage() {
       <p className="text-xs text-muted">
         Supported formats: PDF, JPG, JPEG and PNG. Maximum size: 10 MB per file.
       </p>
+
+      {extraction && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="extraction-title"
+            className="max-h-[85vh] w-full max-w-3xl overflow-hidden rounded-2xl border border-line bg-surface shadow-xl"
+          >
+            <div className="flex items-start justify-between border-b border-line p-5">
+              <div className="min-w-0">
+                <h2
+                  id="extraction-title"
+                  className="text-lg font-semibold text-ink"
+                >
+                  Extracted document text
+                </h2>
+                <p className="mt-1 truncate text-sm text-muted">
+                  {extraction.data?.filename || extraction.filename}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setExtraction(null)}
+                aria-label="Close extraction result"
+                className="ml-4 rounded-lg p-2 text-muted hover:bg-canvas hover:text-ink"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="max-h-[calc(85vh-5rem)] space-y-4 overflow-y-auto p-5">
+              {extraction.loading ? (
+                <div
+                  role="status"
+                  className="flex items-center gap-3 py-8 text-sm text-muted"
+                >
+                  <Loader2 className="h-5 w-5 animate-spin text-brand" />
+                  Extracting text from your document...
+                </div>
+              ) : extraction.error ? (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700"
+                >
+                  {extraction.error}
+                </p>
+              ) : (
+                <>
+                  <dl className="grid grid-cols-1 gap-3 rounded-xl bg-canvas p-4 text-sm sm:grid-cols-3">
+                    <div>
+                      <dt className="text-muted">Filename</dt>
+                      <dd className="mt-1 break-words font-medium text-ink">
+                        {extraction.data.filename || extraction.filename}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted">Pages</dt>
+                      <dd className="mt-1 font-medium text-ink">
+                        {extraction.data.pageCount}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted">Characters</dt>
+                      <dd className="mt-1 font-medium text-ink">
+                        {extraction.data.characterCount}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  {extraction.data.status === "OCR_REQUIRED" ? (
+                    <p
+                      role="status"
+                      className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-800"
+                    >
+                      {extraction.data.message ||
+                        "This PDF has no embedded text. OCR is required."}
+                    </p>
+                  ) : extraction.data.status === "SUCCESS" ? (
+                    <pre className="max-h-[50vh] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-canvas p-4 font-sans text-sm leading-6 text-ink">
+                      {extraction.data.extractedText}
+                    </pre>
+                  ) : (
+                    <p
+                      role="alert"
+                      className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700"
+                    >
+                      {extraction.data.message ||
+                        "This PDF could not be processed."}
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

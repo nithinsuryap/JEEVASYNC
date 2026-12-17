@@ -28,6 +28,9 @@ public class User {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    @Column(name = "token_version", nullable = false)
+    private long tokenVersion;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -53,5 +56,7 @@ public class User {
     public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
     public boolean isEnabled() { return enabled; }
     public void setEnabled(boolean enabled) { this.enabled = enabled; }
+    public long getTokenVersion() { return tokenVersion; }
+    public void incrementTokenVersion() { tokenVersion = Math.incrementExact(tokenVersion); }
     public Instant getCreatedAt() { return createdAt; }
 }

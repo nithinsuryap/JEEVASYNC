@@ -65,6 +65,7 @@ public class UserService {
                     "Your new password must be different from the current one.");
         }
         user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+        user.incrementTokenVersion();
         userRepository.save(user);
     }
 

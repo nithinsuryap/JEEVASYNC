@@ -86,7 +86,7 @@ public class AuthService {
         loginAttempts.reset(email);
         UserProfile profile = profileRepository.findByUser_Id(user.getId())
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "PROFILE_NOT_FOUND", "Profile not found."));
-        JwtService.IssuedToken token = jwtService.issue(user.getId());
+        JwtService.IssuedToken token = jwtService.issue(user.getId(), user.getTokenVersion());
         return new AuthResponse(token.value(), "Bearer", token.expiresInSeconds(), UserResponse.from(user, profile));
     }
 

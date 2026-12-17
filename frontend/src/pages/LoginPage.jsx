@@ -19,6 +19,7 @@ export default function LoginPage() {
   const [serverError, setServerError] = useState("");
 
   const justRegistered = Boolean(location.state?.registered);
+  const passwordReset = Boolean(location.state?.passwordReset);
   const redirectTo = location.state?.from?.pathname || "/dashboard";
 
   const {
@@ -54,8 +55,10 @@ export default function LoginPage() {
       }
     >
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-        {justRegistered && !serverError && (
-          <Alert type="success">Account created successfully. Please sign in.</Alert>
+        {(justRegistered || passwordReset) && !serverError && (
+          <Alert type="success">
+            {passwordReset ? "Password reset successfully. Please sign in." : "Account created successfully. Please sign in."}
+          </Alert>
         )}
         {serverError && <Alert>{serverError}</Alert>}
 
@@ -82,10 +85,9 @@ export default function LoginPage() {
             <input type="checkbox" className="h-4 w-4 rounded border-line accent-brand" {...register("remember")} />
             Remember me
           </label>
-          {/* Password reset arrives in a later phase; shown honestly as unavailable. */}
-          <span className="text-sm text-muted" title="Coming soon">
-            Forgot password? <span className="text-xs">(coming soon)</span>
-          </span>
+          <Link to="/forgot-password" className="text-sm font-medium text-brand hover:underline">
+            Forgot password?
+          </Link>
         </div>
 
         <Button type="submit" loading={isSubmitting} className="w-full">

@@ -1,10 +1,12 @@
 
 import {
   Bell,
+  CalendarDays,
   CalendarRange,
   FileText,
   Inbox,
   LayoutDashboard,
+  LifeBuoy,
   ListChecks,
   RefreshCw,
   Settings,
@@ -15,13 +17,15 @@ import {
 export const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/documents", label: "My Documents", icon: FileText },
-  { to: "/tasks", label: "Tasks", icon: ListChecks, phase: 6 },
-  { to: "/reminders", label: "Reminders", icon: Bell, phase: 6 },
-  { to: "/subscriptions", label: "Subscriptions", icon: RefreshCw, phase: 7 },
-  { to: "/expenses", label: "Expenses", icon: Wallet, phase: 7 },
-  { to: "/timeline", label: "Life Timeline", icon: CalendarRange, phase: 8 },
-  { to: "/assistant", label: "Intelligence Assistant", icon: Sparkles, phase: 8 },
-  { to: "/notifications", label: "Notifications", icon: Inbox, phase: 6 },
+  { to: "/tasks", label: "Tasks", icon: ListChecks },
+  { to: "/reminders", label: "Reminders", icon: Bell },
+  { to: "/calendar", label: "Calendar", icon: CalendarDays },
+  { to: "/subscriptions", label: "Subscriptions", icon: RefreshCw },
+  { to: "/expenses", label: "Expenses", icon: Wallet },
+  { to: "/timeline", label: "Life Timeline", icon: CalendarRange, planned: true },
+  { to: "/assistant", label: "Intelligence Assistant", icon: Sparkles },
+  { to: "/notifications", label: "Notifications", icon: Inbox },
+  { to: "/support", label: "Help & Support", icon: LifeBuoy },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 

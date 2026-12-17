@@ -38,18 +38,26 @@ class JwtServiceTest {
 
     @Test
     void issuedTokenCarriesUserIdAndExpiry() {
-        JwtService.IssuedToken token = service(60).issue(42L);
+        JwtService.IssuedToken token = service(60).issue(42L, 3L);
 
         Jwt jwt = decoder(signingKey).decode(token.value());
 
         assertEquals("42", jwt.getSubject());
+        assertEquals(3L, ((Number) jwt.getClaim("ver")).longValue());
         assertEquals(3600L, token.expiresInSeconds());
         assertTrue(jwt.getExpiresAt().isAfter(Instant.now()));
     }
 
     @Test
+    void expirationMustBePositiveAndRepresentable() {
+        assertThrows(IllegalArgumentException.class, () -> service(0));
+        assertThrows(IllegalArgumentException.class, () -> service(-1));
+        assertThrows(IllegalArgumentException.class, () -> service(Long.MAX_VALUE));
+    }
+
+    @Test
     void tokenSignedWithAnotherKeyIsRejected() {
-        String token = service(60).issue(1L).value();
+        String token = service(60).issue(1L, 0L).value();
         JwtDecoder otherDecoder = decoder(key("a-completely-different-secret-value-9876543210"));
 
         assertThrows(JwtException.class, () -> otherDecoder.decode(token));
@@ -57,7 +65,7 @@ class JwtServiceTest {
 
     @Test
     void tamperedTokenIsRejected() {
-        String token = service(60).issue(1L).value();
+        String token = service(60).issue(1L, 0L).value();
         String tampered = token.substring(0, token.length() - 3) + (token.endsWith("AAA") ? "BBB" : "AAA");
 
         assertThrows(JwtException.class, () -> decoder(signingKey).decode(tampered));

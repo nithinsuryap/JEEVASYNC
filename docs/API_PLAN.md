@@ -23,8 +23,9 @@ Full per-endpoint documentation (request/response/validation/errors) is generate
 | 6 | Tasks | `POST/GET /tasks` · `GET/PUT/DELETE /tasks/{id}` · `PATCH /tasks/{id}/complete` · `GET /tasks/stats` |
 | 6 | Reminders | `POST/GET /reminders` · `PUT/DELETE /reminders/{id}` · `PATCH /reminders/{id}/complete` · `POST /reminders/{id}/snooze` |
 | 6 | Notifications | `GET /notifications` · `GET /notifications/unread-count` · `PATCH /notifications/{id}/read` · `PATCH /notifications/read-all` |
-| 7 | Subscriptions | `POST/GET /subscriptions` · `GET/PUT/DELETE /subscriptions/{id}` · `GET /subscriptions/summary` |
-| 7 | Expenses | `POST/GET /expenses` · `GET/PUT/DELETE /expenses/{id}` · `GET /expenses/summary?month=` |
+| 8 | Expenses | `POST/GET /expenses` · `GET/PUT/DELETE /expenses/{id}` · `GET /expenses/analytics?month=` · `GET /expenses/analytics/monthly?month=&months=` · `GET /expenses/analytics/categories?month=` |
+| 8 | Budgets | `POST/GET /budgets` · `GET /budgets/current?month=` · `PUT/DELETE /budgets/{id}` |
+| 8 | Subscriptions | `POST/GET /subscriptions` · `GET/PUT/DELETE /subscriptions/{id}` · `PATCH /subscriptions/{id}/status` · `GET /subscriptions/upcoming?days=` · `GET /subscriptions/stats` |
 | 8 | Timeline | `GET /timeline?from=&to=&type=` · `POST/PUT/DELETE /life-events` |
 | 8 | Insights | `GET /insights/attention-score` · `GET /insights/conflicts` |
 | 8 | Assistant | `POST /assistant/query` |

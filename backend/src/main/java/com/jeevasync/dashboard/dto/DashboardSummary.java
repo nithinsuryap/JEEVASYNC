@@ -2,12 +2,14 @@ package com.jeevasync.dashboard.dto;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 
-/**
- * Dashboard numbers for the signed-in user.
- * A null count means "that module is not built yet" - the UI shows "Not available yet"
- * instead of a fake zero. Each module phase fills in its own field.
- */
+import com.jeevasync.budget.dto.BudgetSummaryResponse;
+import com.jeevasync.expense.dto.ExpenseResponse;
+import com.jeevasync.expense.dto.MonthlySpendResponse;
+import com.jeevasync.subscription.dto.SubscriptionResponse;
+import com.jeevasync.subscription.dto.SubscriptionStatsResponse;
+
 public record DashboardSummary(
         String fullName,
         String currency,
@@ -15,5 +17,10 @@ public record DashboardSummary(
         Long totalDocuments,
         Long pendingTasks,
         Long upcomingReminders,
-        BigDecimal monthlyExpenses) {
+        BigDecimal monthlyExpenses,
+        BudgetSummaryResponse currentBudget,
+        SubscriptionStatsResponse subscriptionStats,
+        List<SubscriptionResponse> upcomingSubscriptions,
+        List<MonthlySpendResponse> spendingTrend,
+        List<ExpenseResponse> recentExpenses) {
 }

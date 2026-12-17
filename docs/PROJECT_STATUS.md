@@ -4,8 +4,8 @@
 **Last updated:** 2026-12-10
 
 ## Current phase
-**PHASE 4 — Document Vault: IMPLEMENTED AND MANUALLY VERIFIED.**
-Final documentation and Git commit are pending.
+**PHASE 8 — Expense, Budget and Subscription Management: IMPLEMENTED.**
+Automated unit/component checks pass. Live MySQL migration and authenticated API flows have not been verified in this environment.
 
 ## Completed phases
 - Phase 0: Planning and repository structure.
@@ -13,6 +13,10 @@ Final documentation and Git commit are pending.
 - Phase 2: JWT authentication, registration, login, profile and account security.
 - Phase 3: Dashboard, application layout, profile, settings and theme.
 - Phase 4: Private Document Vault — upload, list, download and delete.
+- Phase 5: Document Intelligence, PDF text extraction and OCR.
+- Phase 6: User-scoped task management and overdue detection.
+- Phase 7: Reminders, notifications and calendar.
+- Phase 8: Expenses, monthly budgets, subscriptions and finance dashboard integration.
 
 ## Phase 4 implementation
 - Backend document module with entity, repository, service and controller.
@@ -31,17 +35,13 @@ Final documentation and Git commit are pending.
 - Documents are not served from a public static directory.
 
 ## Verification status
-- Backend: `mvn clean test` — 20 tests passed.
-- Frontend: `npm run build` — successful.
-- Frontend lint: reported completed by developer.
-- Manual Document Vault upload, listing, download, refresh and delete flows: confirmed working.
-- `git diff --check`: no whitespace errors. LF/CRLF warnings are harmless.
+- Backend: `mvn clean test` — 80 tests passed.
+- Frontend: `npm test` — 48 tests passed.
+- Frontend lint: `npm run lint` — passed.
+- Frontend build: `npm run build` — passed; Vite reports a large JavaScript chunk warning.
+- Finance unit/component tests use mocks. Live MySQL migration and API verification were not performed.
 
 ## Pending phases
-- Phase 5: Document Intelligence and extraction.
-- Phase 6: Tasks.
-- Phase 7: Reminders and Calendar.
-- Phase 8: Expenses and Subscriptions.
 - Phase 9: Assistant and Timeline.
 - Phase 10: Security, quality and performance.
 - Phase 11: Deployment.
@@ -49,9 +49,9 @@ Final documentation and Git commit are pending.
 
 ## Known limitations
 - Local storage is intended for development. Persistent cloud storage is required for suitable production deployment.
-- OCR and automatic document extraction are not implemented.
-- Malware scanning is not implemented.
-- Document categories and advanced metadata are future enhancements.
+- The Phase 8 Flyway migration requires a configured MySQL instance and has not been applied to a live database here.
+- Finance tests verify service and UI behavior with mocked repositories/API responses; they are not live database integration tests.
+- No payment processing or card data storage is implemented by design.
 
 ## Run commands (PowerShell)
 

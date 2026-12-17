@@ -12,6 +12,7 @@ erDiagram
     users ||--o{ reminders : owns
     users ||--o{ subscriptions : owns
     users ||--o{ expenses : owns
+    users ||--o{ monthly_budgets : owns
     users ||--o{ life_events : owns
     users ||--o{ notifications : receives
     users ||--o{ activity_logs : generates
@@ -112,24 +113,32 @@ erDiagram
         bigint id PK
         bigint user_id FK
         varchar name
-        varchar provider
         decimal amount
-        varchar currency
         varchar billing_cycle
-        date start_date
-        date next_renewal_date
+        date next_billing_date
         varchar category
+        varchar payment_method
         varchar status
+        text description
     }
     expenses {
         bigint id PK
         bigint user_id FK
+        varchar title
+        text description
         decimal amount
-        varchar currency
         varchar category
         date expense_date
-        varchar payment_method_label
-        varchar description
+        varchar payment_method
+        timestamp created_at
+        timestamp updated_at
+    }
+    monthly_budgets {
+        bigint id PK
+        bigint user_id FK
+        smallint budget_year
+        tinyint budget_month
+        decimal amount
     }
     life_events {
         bigint id PK
@@ -193,5 +202,10 @@ erDiagram
 ## Migration plan (Flyway)
 
 Migrations are added per phase, never edited after being applied:
-`V1__users_and_profiles.sql` (Phase 2) · `V2__documents.sql` (Phase 4) · `V3__extracted_data.sql` (Phase 5) · `V4__tasks_reminders_notifications.sql` (Phase 6) · `V5__subscriptions_expenses.sql` (Phase 7) · `V6__life_events.sql` (Phase 8).
+`V1__users_and_profiles.sql` (Phase 2) · `V2__documents.sql` (Phase 4) · `V3__tasks.sql` (Phase 6) · `V4__reminders_and_notifications.sql` (Phase 7) · `V5__expenses_budgets_and_subscriptions.sql` (Phase 8).
 Tables are created in the phase that needs them, so each phase stays testable.
+
+Phase 8 stores all monetary values as `DECIMAL(12,2)`. Expenses, budgets, and subscriptions are
+owned by `users` with cascading foreign keys; monthly budgets are unique per user, year, and month.
+Expense queries are indexed by user/date and user/category/date, while subscription renewal queries
+are indexed by user/status/next-billing-date. Only payment method labels are stored, never card data.

@@ -100,6 +100,7 @@ class UserServiceTest {
         service.changePassword(USER_ID, new ChangePasswordRequest("OldPass123", "NewPass123"));
 
         assertTrue(encoder.matches("NewPass123", user.getPasswordHash()));
+        assertEquals(1L, user.getTokenVersion());
         verify(users).save(user);
     }
 

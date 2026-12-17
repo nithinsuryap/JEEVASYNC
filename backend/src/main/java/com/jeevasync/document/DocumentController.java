@@ -17,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -93,13 +94,13 @@ public class DocumentController {
 
     // Document response
     private Map<String, Object> response(Document document) {
-
-        return Map.of(
-                "id", document.getId(),
-                "filename", document.getOriginalFilename(),
-                "contentType", document.getContentType(),
-                "fileSize", document.getFileSize(),
-                "createdAt", document.getCreatedAt()
-        );
+        Map<String, Object> response = new HashMap<>();
+        response.put("id", document.getId());
+        response.put("filename", document.getOriginalFilename());
+        response.put("originalFilename", document.getOriginalFilename());
+        response.put("contentType", document.getContentType());
+        response.put("fileSize", document.getFileSize());
+        response.put("createdAt", document.getCreatedAt());
+        return response;
     }
 }

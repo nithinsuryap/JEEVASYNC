@@ -1,6 +1,7 @@
 package com.jeevasync.security;
 
 import java.time.Duration;
+import java.time.DateTimeException;
 import java.time.Instant;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -22,14 +23,23 @@ public class JwtService {
 
     public JwtService(JwtEncoder encoder, @Value("${app.jwt.expiration-minutes}") long expirationMinutes) {
         this.encoder = encoder;
-        this.lifetime = Duration.ofMinutes(expirationMinutes);
+        if (expirationMinutes <= 0) {
+            throw new IllegalArgumentException("JWT expiration minutes must be greater than zero.");
+        }
+        try {
+            this.lifetime = Duration.ofMinutes(expirationMinutes);
+            Instant.now().plus(lifetime);
+        } catch (ArithmeticException | DateTimeException ex) {
+            throw new IllegalArgumentException("JWT expiration minutes are outside the supported range.", ex);
+        }
     }
 
     /** Issues a short-lived access token whose subject is the user id. No personal data is placed in it. */
-    public IssuedToken issue(Long userId) {
+    public IssuedToken issue(Long userId, long tokenVersion) {
         Instant now = Instant.now();
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .subject(String.valueOf(userId))
+                .claim("ver", tokenVersion)
                 .issuedAt(now)
                 .expiresAt(now.plus(lifetime))
                 .build();

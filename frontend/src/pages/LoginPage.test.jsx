@@ -95,4 +95,10 @@ describe("LoginPage", () => {
 
     expect(password).toHaveAttribute("type", "text");
   });
+
+  it("links to password recovery", () => {
+    renderPage();
+
+    expect(screen.getByRole("link", { name: "Forgot password?" })).toHaveAttribute("href", "/forgot-password");
+  });
 });
