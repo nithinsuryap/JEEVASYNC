@@ -6,7 +6,7 @@
 *.key
 
 # ---- Uploaded private documents ----
-storage/
+/storage/
 uploads/
 backend/storage/
 backend/uploads/
