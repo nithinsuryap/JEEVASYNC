@@ -1,0 +1,9 @@
+﻿spring:
+  config:
+    activate:
+      on-profile: tidb
+  datasource:
+    url: jdbc:mysql://${TIDB_HOST}:${TIDB_PORT:4000}/${TIDB_NAME}?sslMode=VERIFY_IDENTITY&serverTimezone=UTC
+    username: ${TIDB_USERNAME}
+    password: ${TIDB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver

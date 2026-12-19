@@ -29,6 +29,7 @@ data (due dates, expiry dates, amounts), and turns it into tasks, reminders, and
 - [API plan](docs/API_PLAN.md)
 - [MVP vs advanced scope](docs/MVP_SCOPE.md)
 - [Setup guide](docs/SETUP_GUIDE.md) · [Known issues](docs/KNOWN_ISSUES.md)
+- [Render and Vercel deployment guide](deployment/DEPLOYMENT.md)
 
 ## Repository layout
 

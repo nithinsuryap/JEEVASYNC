@@ -1,0 +1,12 @@
+.env
+.env.*
+target/
+*.log
+hs_err_pid*
+integration-backup/
+pom.xml.integration-backup
+storage/
+uploads/
+*.pem
+*.key
+.git/
